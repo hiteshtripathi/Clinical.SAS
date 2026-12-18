@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_km_cox",
+  "source_file": "Survival_Analysis",
+  "source_blob_sha": "551e883c898d47ee70f11c8eece398b809cd5de1",
+  "source_commit": "06fdda1786f2edd0061a739d09eac087ee081523",
+  "notes": "Kaplan-Meier (PROC LIFETEST) and Cox (PROC PHREG) section of the survival script, run on mock EVAL/DBEXT_RD tables in WORK for 12 subjects; the later plotting/annotation sections are not part of this bundle"
+}

@@ -1,0 +1,28 @@
+                                                   The Jenner System               20:35 Friday, December 18, 2026     1
+
+                aetype    rowlabel                          col1        col2       col3        col4
+
+                   .      #S={font_weight=bold}Any Event    4 (100%)    3 (75%)    4 (100%)    11 (92%)
+                   .      #{nbspace 6}Mild                  1 (25%)     3 (75%)    2 (50%)     6 (50%)
+                   .      #{nbspace 6}Moderate              2 (50%)     0 (0%)     2 (50%)     4 (33%)
+                   .      #{nbspace 6}Severe                1 (25%)     0 (0%)     0 (0%)      1 (8%)
+                   1      #S={font_weight=bold}Local        3 (75%)     2 (50%)    2 (50%)     7 (58%)
+                   1      #{nbspace 6}Mild                  1 (25%)     2 (50%)    1 (25%)     4 (33%)
+                   1      #{nbspace 6}Moderate              1 (25%)     0 (0%)     1 (25%)     2 (17%)
+                   1      #{nbspace 6}Severe                1 (25%)     0 (0%)     0 (0%)      1 (8%)
+                   1      #{nbspace 3}Itching               0 (0%)      2 (50%)    2 (50%)     4 (33%)
+                   1      #{nbspace 6}Mild                  0 (0%)      2 (50%)    1 (25%)     3 (25%)
+                   1      #{nbspace 6}Moderate              0 (0%)      0 (0%)     1 (25%)     1 (8%)
+                   1      #{nbspace 3}Redness               3 (75%)     0 (0%)     0 (0%)      3 (25%)
+                   1      #{nbspace 6}Mild                  1 (25%)     0 (0%)     0 (0%)      1 (8%)
+                   1      #{nbspace 6}Moderate              1 (25%)     0 (0%)     0 (0%)      1 (8%)
+                   1      #{nbspace 6}Severe                1 (25%)     0 (0%)     0 (0%)      1 (8%)
+                   2      #S={font_weight=bold}Systemic     1 (25%)     1 (25%)    2 (50%)     4 (33%)
+                   2      #{nbspace 6}Mild                  0 (0%)      1 (25%)    1 (25%)     2 (17%)
+                   2      #{nbspace 6}Moderate              1 (25%)     0 (0%)     1 (25%)     2 (17%)
+                   2      #{nbspace 3}Headache              0 (0%)      1 (25%)    2 (50%)     3 (25%)
+                   2      #{nbspace 6}Mild                  0 (0%)      1 (25%)    1 (25%)     2 (17%)
+                   2      #{nbspace 6}Moderate              0 (0%)      0 (0%)     1 (25%)     1 (8%)
+                   2      #{nbspace 3}Nausea                1 (25%)     0 (0%)     0 (0%)      1 (8%)
+                   2      #{nbspace 6}Moderate              1 (25%)     0 (0%)     0 (0%)      1 (8%)
+

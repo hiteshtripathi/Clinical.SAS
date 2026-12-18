@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_ae_table_counts",
+  "source_file": "AE_Table.sas",
+  "source_blob_sha": "252c9679c61db1e2356c332ce4bba95b9d6a594c",
+  "source_commit": "06fdda1786f2edd0061a739d09eac087ee081523",
+  "notes": "adverse-event count/percentage derivation (any event, by severity, by type, by term) from mock DBEXT_RD and AE tables in WORK; the ODS RTF / PROC REPORT output step is not part of this bundle"
+}

@@ -1,0 +1,173 @@
+                                                   The Jenner System               20:35 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                             Cumulative    Cumulative
+                  evtest                            Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                  Number of inflammatory lesions          60      100.00            60       100.00
+                                                   The Jenner System               20:35 Friday, December 18, 2026     2
+
+                                                 The LIFETEST Procedure
+
+
+                                          Stratum 1: Treatment = Formulation X
+
+
+                                      Survival Estimates at Specified Time Points           
+
+                            Treatment      Timelist   visitdy  Survival   Failure  Std Error
+                            -------------  --------  --------  --------  --------  ---------
+                            Formulation X    0.0000    0.0000    1.0000         0          0
+                            Formulation X    7.0000    0.0000    1.0000         0          0
+                            Formulation X   14.0000    0.0000    1.0000         0          0
+                            Formulation X   21.0000    0.0000    1.0000         0          0
+                            Formulation X   28.0000   28.0000    0.6667    0.3333     0.1925
+                            Formulation X   35.0000   28.0000    0.6667    0.3333     0.1925
+                            Formulation X   42.0000   42.0000         0    1.0000          .
+                            Formulation X   49.0000   42.0000         0    1.0000          .
+                            Formulation X   56.0000   42.0000         0    1.0000          .
+
+                                                   Quartile Estimates                        
+
+                                                                     95% Confidence Interval
+                               Percent  Point Estimate  Transform         [Lower       Upper)
+                           -----------  --------------  -----------  -----------  -----------
+                                    75         42.0000  LOGLOG           28.0000            .
+                                    50         42.0000  LOGLOG           28.0000            .
+                                    25         28.0000  LOGLOG           28.0000            .
+
+                                                    Mean  Standard Error
+                                                --------  --------------
+                                                 37.3333          2.9515
+
+                                          Stratum 2: Treatment = Formulation Y
+
+
+                                      Survival Estimates at Specified Time Points           
+
+                            Treatment      Timelist   visitdy  Survival   Failure  Std Error
+                            -------------  --------  --------  --------  --------  ---------
+                            Formulation Y    0.0000    0.0000    1.0000         0          0
+                            Formulation Y    7.0000    0.0000    1.0000         0          0
+                            Formulation Y   14.0000    0.0000    1.0000         0          0
+                            Formulation Y   21.0000    0.0000    1.0000         0          0
+                            Formulation Y   28.0000    0.0000    1.0000         0          0
+                            Formulation Y   35.0000    0.0000    1.0000         0          0
+                            Formulation Y   42.0000   42.0000    0.6000    0.4000     0.2191
+                            Formulation Y   49.0000   42.0000    0.6000    0.4000     0.2191
+                            Formulation Y   56.0000   42.0000    0.6000    0.4000     0.2191
+
+                                                   Quartile Estimates                        
+
+                                                                     95% Confidence Interval
+                               Percent  Point Estimate  Transform         [Lower       Upper)
+                           -----------  --------------  -----------  -----------  -----------
+                                    75               .  LOGLOG           42.0000            .
+                                    50               .  LOGLOG           42.0000            .
+                                    25         42.0000  LOGLOG           42.0000            .
+
+                                                    Mean  Standard Error
+                                                --------  --------------
+                                                 42.0000          0.0000
+
+  NOTE: The mean survival time and its standard error were underestimated because the largest observation was censored
+  and the estimation was restricted to the largest event time.                                                        
+
+                                Summary of the Number of Censored and Uncensored Values        
+
+                         Stratum  Treatment         Total    Failed  Censored  Percent Censored
+                        --------  -------------  --------  --------  --------  ----------------
+                               1  Formulation X         6         6         0              0.00
+                               2  Formulation Y         5         2         3             60.00
+                           Total                       11         8         3             27.27
+
+                                                    Rank Statistics         
+
+                                           Treatment      Log-Rank  Wilcoxon
+                                           -------------  --------  --------
+                                           Formulation X    2.2424   22.0000
+                                           Formulation Y   -2.2424  -22.0000
+
+                                     Covariance Matrix for the Log-Rank Statistics
+
+                                     Treatment      Formulation X  Formulation Y
+                                     -------------  -------------  -------------
+                                     Formulation X         1.0018        -1.0018
+                                     Formulation Y        -1.0018         1.0018
+
+                                     Covariance Matrix for the Wilcoxon Statistics
+
+                                     Treatment      Formulation X  Formulation Y
+                                     -------------  -------------  -------------
+                                     Formulation X        99.0000       -99.0000
+                                     Formulation Y       -99.0000        99.0000
+
+                                              Test of Equality over Strata          
+
+                                    Test       Chi-Square        DF  Pr > Chi-Square
+                                    ---------  ----------  --------  ---------------
+                                    Log-Rank       5.0192         1           0.0251
+                                    Wilcoxon       4.8889         1           0.0270
+                                    -2Log(LR)      2.5919         1           0.1074
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     3
+
+                                                  The PHREG Procedure
+                                                   Model Information              
+
+                                      Data Set            WORK.SURV_INF_LESION_MOD
+                                      Dependent Variable  visitdy                 
+                                      Censoring Variable  cnsr                    
+                                      Censoring Value(s)  1                       
+                                      Ties Handling       BRESLOW                 
+
+                                         Number of Observations Read        11
+                                         Number of Observations Used        11
+
+                                                Class Level Information         
+
+                                                                Design Variables
+                                       Class     Value                          
+                                       --------  -------------  ----------------
+                                       trt       Formulation X                 0
+                                                 Formulation Y                 1
+
+                                   Summary of the Number of Event and Censored Values
+
+                                      Total     Event  Censored  Percent Censored
+                                   --------  --------  --------  ----------------
+                                         11         8         3             27.27
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Model Fit Statistics             
+
+                                     Criterion  Without Covariates  With Covariates
+                                     ---------  ------------------  ---------------
+                                     -2 LOG L               35.958           33.332
+                                     AIC                    35.958           35.332
+                                     SBC                    35.958           35.411
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      2.6267         1      0.1051
+                                   Score                 2.5430         1      0.1108
+                                   Wald                  2.2510         1      0.1335
+
+                                                     Type 3 Tests                  
+
+                                    Effect          DF  Wald Chi-Square  Pr > ChiSq
+                                    --------  --------  ---------------  ----------
+                                    trt              1           2.2510      0.1335
+
+                                           Analysis of Maximum Likelihood Estimates                                           
+
+Parameter                       DF  Estimate  Standard Error  Chi-Square  Pr > ChiSq  Hazard Ratio  95% Lower CL  95% Upper CL
+---------  -------------  --------  --------  --------------  ----------  ----------  ------------  ------------  ------------
+trt        Formulation Y         1  -1.22820         0.81861      2.2510      0.1335         0.293         0.059         1.457
+

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T20:35:34.297664Z",
+  "_captured_run_id": "r_9e82b2d215c64714b3da3143c4910564",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FREQ2_SMOOTH has 6 observations and 8 variables.",
+    "NOTE: The data set WORK.FREQCHG2_SMOOTH has 6 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

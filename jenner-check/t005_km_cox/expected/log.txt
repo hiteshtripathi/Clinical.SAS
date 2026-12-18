@@ -1,0 +1,301 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* the script reads <project>.eval and <project>.dbext_rd from a study library; here both are small mock tables in WORK */
+4          %let project=work;
+5
+6          data eval;
+7            length evtest $40;
+8            do randoid = 1 to 12;
+9              do visitdy = 0, 14, 28, 42, 56;
+10               evtest = "Number of inflammatory lesions";
+11               tpt = ""; tptref = "";
+12               if mod(randoid, 2) = 0 then evstresn = 30 - visitdy/(4 + mod(randoid, 3)*2);
+13               else evstresn = 30 - visitdy/(6 + mod(randoid, 4)*2);
+14               output;
+15             end;
+16           end;
+17         run;
+
+NOTE: The data set WORK.EVAL has 60 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         data dbext_rd;
+20           length rdstresc $20 rdtest $10 rdsource $10;
+21           do randoid = 1 to 12;
+22             if mod(randoid, 2) = 0 then rdstresc = "Formulation X";
+23             else rdstresc = "Formulation Y";
+24             rdtest = "RAND"; rdsource = "DB";
+25             output;
+26           end;
+27         run;
+
+NOTE: The data set WORK.DBEXT_RD has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29
+30         proc format;
+31           invalue trtn "Formulation X"=1
+32                        "Formulation Y"=2
+33         			 ;
+34         run;
+NOTE: Informat TRTN has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         /*** set the treatment macro variables ***/
+37         %let control=%str(FM081701-Placebo);
+38         %let active=%str(FM081702-Staphefekt);
+39         %let trtC=2.Formulation X;
+40         %let trtA=1.Formulation Y;
+41         %let BaseTime=0;
+42
+43
+44         ods graphics / noborder;
+NOTE: ODS Graphics is ON (format=SVG).
+45
+46
+47         /*** create adeff ***/
+48         data temp;
+49           set &project..eval;
+50         run;
+
+NOTE: There were 60 observations read from the data set WORK.EVAL.
+NOTE: The data set WORK.TEMP has 60 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         data rand;
+53           set &project..dbext_rd;
+54         run;
+
+NOTE: There were 12 observations read from the data set WORK.DBEXT_RD.
+NOTE: The data set WORK.RAND has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         proc sort data=temp;
+57           by randoid visitdy tpt tptref;
+58         run;
+NOTE: There were 60 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 60 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         proc sort data=rand nodupkey;
+61           by randoid;
+62         run;
+NOTE: There were 12 observations read from the data set WORK.RAND.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.RAND has 12 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         data temp1;
+65           merge temp rand;
+66           by randoid;
+67         run;
+
+NOTE: There were 60 observations read from the data set WORK.TEMP.
+NOTE: There were 12 observations read from the data set WORK.RAND.
+NOTE: The data set WORK.TEMP1 has 60 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+68
+69         proc freq data=temp1;
+70           tables evtest;
+71         run;
+NOTE: There were 60 observations read from the data set WORK.TEMP1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         data adeff;
+74           set temp1(rename=(rdstresc=trt));
+75           if evtest="Number of inflammatory lesions";
+76           if randoid not in (9, 24, 54);
+77           label trt="Treatment";
+78           drop rdtest rdsource;
+79         run;
+
+NOTE: There were 60 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.ADEFF has 55 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80
+81         proc sort data=adeff;
+82           by randoid visitdy;
+83         run;
+NOTE: There were 55 observations read from the data set WORK.ADEFF.
+NOTE: The data set WORK.ADEFF has 55 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         data adeff;
+86           set adeff;
+87           by randoid visitdy;
+88           if first.randoid then base=.;
+89           retain base;
+90           if visitdy=0 then base=evstresn;
+91           chg=evstresn-base;
+92         run;
+
+NOTE: There were 55 observations read from the data set WORK.ADEFF.
+NOTE: The data set WORK.ADEFF has 55 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+93
+94
+95
+96         /**********************************************************************************************/
+97         /************************************* moderate effect ******************************************/
+98         /**********************************************************************************************/
+99         data surv_temp_mod;
+100          set adeff;
+101          by randoid;
+102          if chg < -5 then cnsr=0;
+103            else cnsr=1;
+104          do i =1 to 70 by 1;
+105            if randoid=i and chg < -5 then output;
+106        	else if randoid=i and last.randoid then output;
+107        	end;
+108          keep randoid trt chg visitdy cnsr;
+109        run;
+
+NOTE: There were 55 observations read from the data set WORK.ADEFF.
+NOTE: The data set WORK.SURV_TEMP_MOD has 21 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+110
+111        data surv_inf_lesion_mod;
+112          set surv_temp_mod;
+113          by randoid;
+114          if first.randoid;
+115        run;
+
+NOTE: There were 21 observations read from the data set WORK.SURV_TEMP_MOD.
+NOTE: The data set WORK.SURV_INF_LESION_MOD has 11 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117        /*********** K-M Plot **************/
+118        proc sort data=surv_inf_lesion_mod;
+119          by trt visitdy;
+120        run;
+NOTE: There were 11 observations read from the data set WORK.SURV_INF_LESION_MOD.
+NOTE: The data set WORK.SURV_INF_LESION_MOD has 11 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        data max_aval;
+123          set surv_inf_lesion_mod;
+124          by trt visitdy;
+125          if last.trt then do;
+126            name="max_x"||trt;
+127        	max_x=visitdy;
+128        	output;
+129        	end;
+130          call symput("max_x", max(max_x));
+131          call symput("axis_by", 7);
+132        run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      131:26
+
+NOTE: There were 11 observations read from the data set WORK.SURV_INF_LESION_MOD.
+NOTE: The data set WORK.MAX_AVAL has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+133
+134        data _null_;
+135          length timelist $200;
+136          timelist="0";
+137          do i = 7 to &max_x by 7;
+138            timelist=catx(" ", timelist, put(i, 3.));
+139        	end;
+140          call symput("timelist", timelist);
+141        run;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+142
+143        proc lifetest data=surv_inf_lesion_mod timelist=&timelist outsurv=curve method=km;
+144          time visitdy*cnsr(1);
+145          strata trt;
+146         ods output ProductLimitEstimates=atrisk;
+147         ods output CensoredSummary=censorinfo;
+148         ods output Quartiles=median(where=(percent=50));
+149         ods output homtests=pvalue(where=(test="Log-Rank"));
+150        run;
+NOTE: The data set WORK.CURVE has 6 observations and 8 variables.
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.24 seconds
+      cpu time            0.22 seconds
+      
+
+151        ods output close;
+NOTE: ODS OUTPUT: All output destinations closed.
+152
+153        proc phreg data=surv_inf_lesion_mod;
+154          class trt(ref="Formulation X");
+155          model visitdy*cnsr(1)=trt / risklimits;
+156        ods output ParameterEstimates=hratio;
+157        run;
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158        ods output close;
+NOTE: ODS OUTPUT: All output destinations closed.

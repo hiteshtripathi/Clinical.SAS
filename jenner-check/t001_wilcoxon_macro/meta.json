@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_wilcoxon_macro",
+  "source_file": "Datasets_Wilcoxon",
+  "source_blob_sha": "beb7a796c08c3cecaa60a87c0090bec89b628777",
+  "source_commit": "06fdda1786f2edd0061a739d09eac087ee081523",
+  "notes": "datasets_wilcoxon macro called on a small mock ADEFF table (3 arms x 5 subjects x 2 visits); trtn/timenum formats and the data live in autoexec.sas"
+}
