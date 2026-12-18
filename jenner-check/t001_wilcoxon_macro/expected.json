@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T20:35:26.718583Z",
+  "_captured_run_id": "r_51ef8e6bbd734246a9c440a4ad0791df",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.WILCOXON_FEEL created, with 3 rows and 3 columns.",
+    "NOTE: The data set WORK.FREQ2_FEEL has 6 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

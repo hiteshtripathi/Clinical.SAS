@@ -1,0 +1,262 @@
+                                                   The Jenner System               20:35 Friday, December 18, 2026     1
+
+----------------------------------------------------- trtn=Placebo -----------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : evstresn
+
+               N
+    visitdy  Obs   N  N Miss          Mean       Std Dev        Median  Lower Quartile  Upper Quartile       Minimum
+    ----------------------------------------------------------------------------------------------------------------
+    Day 0      5   5       0     3.0000000     1.5811388     3.0000000       2.0000000       4.0000000     1.0000000
+
+    Day 28     5   5       0     3.0000000     1.5811388     3.0000000       2.0000000       4.0000000     1.0000000
+    ----------------------------------------------------------------------------------------------------------------
+
+                                                             Lower 95%     Upper 95%
+                                   visitdy       Maximum   CL for Mean   CL for Mean
+                                   -------------------------------------------------
+                                   Day 0       5.0000000     1.0367568     4.9632432
+
+                                   Day 28      5.0000000     1.0367568     4.9632432
+                                   -------------------------------------------------
+
+
+------------------------------------------ trtn=Neutrogena Regenerating Cream ------------------------------------------
+
+                                             Analysis Variable : evstresn
+
+               N
+    visitdy  Obs   N  N Miss          Mean       Std Dev        Median  Lower Quartile  Upper Quartile       Minimum
+    ----------------------------------------------------------------------------------------------------------------
+    Day 0      5   5       0     3.0000000     1.5811388     3.0000000       2.0000000       4.0000000     1.0000000
+
+    Day 28     5   5       0     3.0000000     1.5811388     3.0000000       2.0000000       4.0000000     1.0000000
+    ----------------------------------------------------------------------------------------------------------------
+
+                                                             Lower 95%     Upper 95%
+                                   visitdy       Maximum   CL for Mean   CL for Mean
+                                   -------------------------------------------------
+                                   Day 0       5.0000000     1.0367568     4.9632432
+
+                                   Day 28      5.0000000     1.0367568     4.9632432
+                                   -------------------------------------------------
+
+
+-------------------------------------------------- trtn=0.15%SM 5253 ---------------------------------------------------
+
+                                             Analysis Variable : evstresn
+
+               N
+    visitdy  Obs   N  N Miss          Mean       Std Dev        Median  Lower Quartile  Upper Quartile       Minimum
+    ----------------------------------------------------------------------------------------------------------------
+    Day 0      5   5       0     3.0000000     1.5811388     3.0000000       2.0000000       4.0000000     1.0000000
+
+    Day 28     5   5       0     5.0000000     0.0000000     5.0000000       5.0000000       5.0000000     5.0000000
+    ----------------------------------------------------------------------------------------------------------------
+
+                                                             Lower 95%     Upper 95%
+                                   visitdy       Maximum   CL for Mean   CL for Mean
+                                   -------------------------------------------------
+                                   Day 0       5.0000000     1.0367568     4.9632432
+
+                                   Day 28      5.0000000     5.0000000     5.0000000
+                                   -------------------------------------------------
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                             Table 1 of visitdy by evstresc
+                                              Controlling for trtn=Placebo
+
+                             visitdy     evstresc
+
+                             Frequency|
+                             Percent  |
+                             Row Pct  |
+                             Col Pct  |1       |2       |3       |4       |5       |  Total
+                             ---------+--------+--------+--------+--------+--------+
+                             Day 0    |      1 |      1 |      1 |      1 |      1 |      5
+                                      |  10.00 |  10.00 |  10.00 |  10.00 |  10.00 |  50.00
+                                      |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                      |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Day 28   |      1 |      1 |      1 |      1 |      1 |      5
+                                      |  10.00 |  10.00 |  10.00 |  10.00 |  10.00 |  50.00
+                                      |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                      |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Total           2        2        2        2        2       10
+                                         20.00    20.00    20.00    20.00    20.00   100.00
+
+
+                                             Table 2 of visitdy by evstresc
+                                   Controlling for trtn=Neutrogena Regenerating Cream
+
+                             visitdy     evstresc
+
+                             Frequency|
+                             Percent  |
+                             Row Pct  |
+                             Col Pct  |1       |2       |3       |4       |5       |  Total
+                             ---------+--------+--------+--------+--------+--------+
+                             Day 0    |      1 |      1 |      1 |      1 |      1 |      5
+                                      |  10.00 |  10.00 |  10.00 |  10.00 |  10.00 |  50.00
+                                      |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                      |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Day 28   |      1 |      1 |      1 |      1 |      1 |      5
+                                      |  10.00 |  10.00 |  10.00 |  10.00 |  10.00 |  50.00
+                                      |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                      |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Total           2        2        2        2        2       10
+                                         20.00    20.00    20.00    20.00    20.00   100.00
+
+
+                                             Table 3 of visitdy by evstresc
+                                           Controlling for trtn=0.15%SM 5253
+
+                             visitdy     evstresc
+
+                             Frequency|
+                             Percent  |
+                             Row Pct  |
+                             Col Pct  |1       |2       |3       |4       |5       |  Total
+                             ---------+--------+--------+--------+--------+--------+
+                             Day 0    |      1 |      1 |      1 |      1 |      1 |      5
+                                      |  10.00 |  10.00 |  10.00 |  10.00 |  10.00 |  50.00
+                                      |  20.00 |  20.00 |  20.00 |  20.00 |  20.00 |
+                                      | 100.00 | 100.00 | 100.00 | 100.00 |  16.67 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Day 28   |      0 |      0 |      0 |      0 |      5 |      5
+                                      |   0.00 |   0.00 |   0.00 |   0.00 |  50.00 |  50.00
+                                      |   0.00 |   0.00 |   0.00 |   0.00 | 100.00 |
+                                      |   0.00 |   0.00 |   0.00 |   0.00 |  83.33 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Total           1        1        1        1        6       10
+                                         10.00    10.00    10.00    10.00    60.00   100.00
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     3
+
+                                                 The NPAR1WAY Procedure
+                                   Wilcoxon Scores (Rank Sums) for Variable evstresn                           
+                                              Classified by Variable trt                                       
+
+        trt                                   N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+        -----------------------------  --------  -------------  -----------------  ----------------  ----------
+        Placebo                              10     105.000000         105.000000         12.977714   10.500000
+        Neutrogena Regenerating Cream        10     105.000000         105.000000         12.977714   10.500000
+
+                                           Average scores were used for ties.
+
+                                                Wilcoxon Two-Sample Test          
+
+                                      Statistic                              Value
+                                      ----------------------------------  --------
+                                      Statistic (S)                       105.0000
+                                      Z                                     0.0000
+                                      One-Sided Pr < Z                      0.5000
+                                      Two-Sided Pr > |Z|                    1.0000
+                                      t Approximation One-Sided Pr < Z      0.5000
+                                      t Approximation Two-Sided Pr > |Z|    1.0000
+
+                                       Z includes a continuity correction of 0.5.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square         0.0000
+                                               DF                      1
+                                               Pr > Chi-Square    1.0000
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     4
+
+                                                 The NPAR1WAY Procedure
+                                   Wilcoxon Scores (Rank Sums) for Variable evstresn                   
+                                               Classified by Variable trt                              
+
+                 trt                  N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+                 ------------  --------  -------------  -----------------  ----------------  ----------
+                 Placebo             10      85.000000         105.000000         12.721718    8.500000
+                 0.15%SM 5253        10     125.000000         105.000000         12.721718   12.500000
+
+                                           Average scores were used for ties.
+
+                                                Wilcoxon Two-Sample Test          
+
+                                      Statistic                              Value
+                                      ----------------------------------  --------
+                                      Statistic (S)                        85.0000
+                                      Z                                    -1.5328
+                                      One-Sided Pr < Z                      0.0627
+                                      Two-Sided Pr > |Z|                    0.1253
+                                      t Approximation One-Sided Pr < Z      0.0709
+                                      t Approximation Two-Sided Pr > |Z|    0.1418
+
+                                       Z includes a continuity correction of 0.5.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square         2.4715
+                                               DF                      1
+                                               Pr > Chi-Square    0.1159
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     5
+
+                                                 The NPAR1WAY Procedure
+                                   Wilcoxon Scores (Rank Sums) for Variable evstresn                           
+                                              Classified by Variable trt                                       
+
+        trt                                   N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+        -----------------------------  --------  -------------  -----------------  ----------------  ----------
+        Neutrogena Regenerating Cream        10      85.000000         105.000000         12.721718    8.500000
+        0.15%SM 5253                         10     125.000000         105.000000         12.721718   12.500000
+
+                                           Average scores were used for ties.
+
+                                                Wilcoxon Two-Sample Test          
+
+                                      Statistic                              Value
+                                      ----------------------------------  --------
+                                      Statistic (S)                        85.0000
+                                      Z                                    -1.5328
+                                      One-Sided Pr < Z                      0.0627
+                                      Two-Sided Pr > |Z|                    0.1253
+                                      t Approximation One-Sided Pr < Z      0.0709
+                                      t Approximation Two-Sided Pr > |Z|    0.1418
+
+                                       Z includes a continuity correction of 0.5.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square         2.4715
+                                               DF                      1
+                                               Pr > Chi-Square    0.1159
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     6
+
+                       Obs    evtest    comp                                              pvalue
+
+                        1      Feel     0.15%SM 5253 vs. Neutrogena Regenerating Cream    0.1253
+                        2      Feel     0.15%SM 5253 vs. Placebo                          0.1253
+                        3      Feel     Neutrogena Regenerating Cream vs. Placebo         1.0000
+
+                                                   The Jenner System               20:35 Friday, December 18, 2026     7
+
+ Obs                            trtn   visitdy   _1           _2           _3           _4           _5           n   i
+
+  1                          Placebo     Day 0   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   5   6
+  2                          Placebo    Day 28   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   5   6
+  3    Neutrogena Regenerating Cream     Day 0   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   5   6
+  4    Neutrogena Regenerating Cream    Day 28   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   5   6
+  5                     0.15%SM 5253     Day 0   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   1 (20.00%)   5   6
+  6                     0.15%SM 5253    Day 28   0 (0.00%)    0 (0.00%)    0 (0.00%)    0 (0.00%)    5 (100.0%)   5   6
+

@@ -1,0 +1,295 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* formats the macro expects (defined in the project's Main script) and a small mock ADEFF dataset */
+4          proc format;
+5            value trtn 1="Placebo" 2="Neutrogena Regenerating Cream" 3='0.15%SM 5253';
+6            value timenum 0="Day 0" 28="Day 28";
+7          run;
+NOTE: Format TRTN has been output.
+NOTE: Format TIMENUM has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+8
+9          data adeff;
+10           length test $40 evtest $40 treatment $10 trt $40 evstresc $30;
+11           do trtn = 1 to 3;
+12             treatment = "Group " || put(trtn, 1.);
+13             trt = put(trtn, trtn.);
+14             do randoid = 1 to 5;
+15               do visitdy = 0, 28;
+16                 test = "Questionnaire-Feel";
+17                 evtest = "Feel";
+18                 site = 4;
+19                 evstresn = 1 + mod(randoid*7 + trtn*trtn + (visitdy > 0)*trtn*randoid, 5);
+20                 evstresc = put(evstresn, 1.);
+21                 output;
+22               end;
+23             end;
+24           end;
+25         run;
+
+NOTE: The data set WORK.ADEFF has 30 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         proc sort data=adeff;
+28           by test evtest trtn trt randoid visitdy;
+29         run;
+NOTE: There were 30 observations read from the data set WORK.ADEFF.
+NOTE: The data set WORK.ADEFF has 30 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         /***** create datasets *****/
+32         %macro datasets_wilcoxon(ds=, evtest=, site=, grp=, order=);
+33         data &ds;
+34           set adeff;
+35           by test evtest trtn trt randoid visitdy;
+36           where evtest="&evtest" and site=&site;
+37         run;
+38
+39         /*** descriptive ***/
+40         proc means data=&ds n nmiss mean std median q1 q3 min max clm;
+41           format trtn trtn. visitdy timenum.;
+42           by trtn;
+43           class visitdy;
+44           var evstresn;
+45           output out=des_&ds n=n_ nmiss=nmiss_ mean=mean_ std=std_ median=median_ q1=q1_ q3=q3_ min=min_ max=max_ lclm=lclm_ uclm=uclm_;
+46         run;
+47
+48         data des_&ds;
+49           set des_&ds;
+50           where _type_ ne 0;
+51           N=put(n_, 3.0);
+52           Missing=put(nmiss_, 3.0);
+53           Mean=put(mean_, 5.2);
+54           Std=put(std_, 6.3);
+55           Median=put(median_, 5.2);
+56           Q1=put(q1_, 5.2);
+57           Q3=put(q3_, 5.2);
+58           Min=put(min_, 5.2);
+59           Max=put(max_, 5.2);
+60           count=1;
+61         run;
+62
+63         proc freq data=&ds;
+64           format trtn trtn. visitdy timenum.;
+65           tables trtn*visitdy*evstresc / out=freq_&ds outpct;
+66         run;
+67
+68         data freq_&ds;
+69           set freq_&ds;
+70           value=strip(put(count, 3.0))||" ("||strip(put(pct_row, 5.2))||"%)";
+71         run;
+72
+73         proc transpose data=freq_&ds out=freq1_&ds(drop=_name_);
+74           format trtn trtn. visitdy timenum.;
+75           by trtn visitdy;
+76           id evstresc;
+77           var value;
+78         run;
+79
+80         data freq2_&ds;
+81           set freq1_&ds;
+82           n=0;
+83           array temp{*} _:;
+84           do i = 1 to dim(temp);
+85             if temp[i]="" then temp[i]="0 (0.00%)";
+86         	n=input(scan(temp[i], 1, "("), 3.0)+n;
+87         	end;
+88         run;
+89
+90         /*** inferential ***/
+91         proc npar1way data=&ds wilcoxon;
+92           where treatment in ("Group 1", "Group 2");
+93           class trt;
+94           var evstresn;
+95         ods output WilcoxonTest=wilcoxon12_&ds;
+96         run;
+97         ods output close;
+98
+99         data wilcoxon12_&ds;
+100          set wilcoxon12_&ds;
+101          evtest="&evtest";
+102          comp="Neutrogena Regenerating Cream vs. Placebo";
+103          if name1="P2_WIL";
+104          pvalue=input(cValue1, 6.4);
+105          keep evtest comp pvalue;
+106        run;
+107
+108        proc npar1way data=&ds wilcoxon;
+109          where treatment in ("Group 1", "Group 3");
+110          class trt;
+111          var evstresn;
+112        ods output WilcoxonTest=wilcoxon13_&ds;
+113        run;
+114        ods output close;
+115
+116        data wilcoxon13_&ds;
+117          set wilcoxon13_&ds;
+118          evtest="&evtest";
+119          comp='0.15%SM 5253 vs. Placebo';
+120          if name1="P2_WIL";
+121          pvalue=input(cValue1, 6.4);
+122          keep evtest comp pvalue;
+123        run;
+124
+125        proc npar1way data=&ds wilcoxon;
+126          where treatment in ("Group 2", "Group 3");
+127          class trt;
+128          var evstresn;
+129        ods output WilcoxonTest=wilcoxon23_&ds;
+130        run;
+131        ods output close;
+132
+133        data wilcoxon23_&ds;
+134          set wilcoxon23_&ds;
+135          evtest="&evtest";
+136          comp='0.15%SM 5253 vs. Neutrogena Regenerating Cream';
+137          if name1="P2_WIL";
+138          pvalue=input(cValue1, 6.4);
+139          keep evtest comp pvalue;
+140        run;
+141
+142        proc sql;
+143          create table wilcoxon_&ds as
+144          select * from wilcoxon12_&ds union
+145          select * from wilcoxon13_&ds union
+146          select * from wilcoxon23_&ds
+147          ;
+148        quit;
+149
+150        %mend;
+151
+152        /* caller */
+153        %datasets_wilcoxon(ds=feel, evtest=Feel, site=4, order=1);
+
+NOTE: There were 30 observations read from the data set WORK.ADEFF.
+      WHERE (evtest='Feel') and (site=4);
+NOTE: The data set WORK.FEEL has 30 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.FEEL.
+NOTE: The data set WORK.DES_FEEL has 9 observations and 15 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.DES_FEEL.
+      WHERE _type_ not = 0;
+NOTE: The data set WORK.DES_FEEL has 6 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.FEEL.
+NOTE: The data set WORK.FREQ_FEEL has 26 observations and 8 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: At least one W.D format was too small for the number to be printed. The decimal may be shifted by the "BEST" format.
+
+NOTE: There were 26 observations read from the data set WORK.FREQ_FEEL.
+NOTE: The data set WORK.FREQ_FEEL has 26 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The data set WORK.FREQ1_FEEL has 6 observations and 7 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.FREQ1_FEEL.
+NOTE: The data set WORK.FREQ2_FEEL has 6 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE NPAR1WAY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS OUTPUT: All output destinations closed.
+
+NOTE: There were 10 observations read from the data set WORK.WILCOXON12_FEEL.
+NOTE: The data set WORK.WILCOXON12_FEEL has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE NPAR1WAY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS OUTPUT: All output destinations closed.
+
+NOTE: There were 10 observations read from the data set WORK.WILCOXON13_FEEL.
+NOTE: The data set WORK.WILCOXON13_FEEL has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE NPAR1WAY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS OUTPUT: All output destinations closed.
+
+NOTE: There were 10 observations read from the data set WORK.WILCOXON23_FEEL.
+NOTE: The data set WORK.WILCOXON23_FEEL has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.WILCOXON_FEEL created, with 3 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+154
+155        proc print data=wilcoxon_feel; run;
+
+NOTE: There were 3 observations read from the data set WORK.WILCOXON_FEEL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156        proc print data=freq2_feel; run;
+
+NOTE: There were 6 observations read from the data set WORK.FREQ2_FEEL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

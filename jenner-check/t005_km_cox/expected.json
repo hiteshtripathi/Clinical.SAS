@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T20:35:37.341469Z",
+  "_captured_run_id": "r_48a626993e8842f0a58f349aac13f3c9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CURVE has 6 observations and 8 variables.",
+    "NOTE: PROCEDURE PHREG used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

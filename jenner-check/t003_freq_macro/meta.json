@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_freq_macro",
+  "source_file": "Datasets_Freq",
+  "source_blob_sha": "79bcdffb62c1cdb379f831e48b14f6db561ef94d",
+  "source_commit": "06fdda1786f2edd0061a739d09eac087ee081523",
+  "notes": "datasets_freq macro called on a small mock ADEFF table (3 arms x 5 subjects x 2 visits, a 0-3 score); formats and data live in autoexec.sas"
+}

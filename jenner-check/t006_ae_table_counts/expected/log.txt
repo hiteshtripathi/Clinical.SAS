@@ -1,0 +1,466 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* the script reads <project>.dbext_rd and <project>.ae (plus formats) from a study library; here small mock tables live in WORK */
+4          %let project=work;
+5
+6          proc format;
+7            value sev 1="Mild" 2="Moderate" 3="Severe";
+8            value type 1="Local" 2="Systemic";
+9          run;
+NOTE: Format SEV has been output.
+NOTE: Format TYPE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+10
+11         data dbext_rd;
+12           length rdstresc $10;
+13           do randoid = 1 to 12;
+14             rdstresc = "Group " || put(mod(randoid, 3) + 1, 1.);
+15             output;
+16           end;
+17         run;
+
+NOTE: The data set WORK.DBEXT_RD has 12 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         data ae;
+20           length aeterm $30;
+21           input randoid aeyn aetype aeterm $ aesev;
+22           datalines;
+35         ;
+36         run;
+
+NOTE: The data set WORK.AE has 12 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         proc format;
+39           value $trt "Group 1"="Placebo"
+40                      "Group 2"="Neutrogena Regenerating Cream"
+41         			 'Group 3'='0.15%SM 5253'
+42         			 ;
+43         run;
+NOTE: Format $TRT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45         options fmtsearch=(work &project);
+NOTE: Option FMTSEARCH changed to WORK WORK.
+46         ods graphics / noborder;
+NOTE: ODS Graphics is ON (format=SVG).
+47
+48         data _null_;
+49           set &project..dbext_Rd end=eof;
+50           if rdstresc="Group 1" then n1+1;
+51           else if rdstresc="Group 2" then n2+1;
+52           else if rdstresc="Group 3" then n3+1;
+53           n4+1;
+54           if eof then do;
+55             call symput("n1", strip(put(n1, 3.)));
+56         	call symput("n2", strip(put(n2, 3.)));
+57         	call symput("n3", strip(put(n3, 3.)));
+58         	call symput("n4", strip(put(n4, 3.)));
+59             end;
+60         run;
+
+NOTE: There were 12 observations read from the data set WORK.DBEXT_RD.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+61
+62         proc sort data=&project..dbext_rd; by randoid; run;
+NOTE: There were 12 observations read from the data set WORK.DBEXT_RD.
+NOTE: The data set WORK.DBEXT_RD has 12 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         proc sort data=&project..ae; by randoid; run;
+NOTE: There were 12 observations read from the data set WORK.AE.
+NOTE: The data set WORK.AE has 12 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         data ae;
+66           merge &project..dbext_rd(in=intreat) &project..ae(in=inae);
+67           by randoid;
+68           if intreat and inae;
+69           if aeyn=1;
+70         run;
+
+NOTE: There were 12 observations read from the data set WORK.DBEXT_RD.
+NOTE: There were 12 observations read from the data set WORK.AE.
+NOTE: The data set WORK.AE has 11 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+71
+72         data anyevent;
+73           set ae end=eof;
+74           by randoid;
+75           keep rowlabel count1 count2 count3 count4;
+76           if last.randoid;
+77           if rdstresc="Group 1" then count1+1;
+78           else if rdstresc="Group 2" then count2+1;
+79           else if rdstresc="Group 3" then count3+1;
+80           count4+1;
+81           if eof;
+82           length rowlabel $50;
+83           rowlabel="#S={font_weight=bold}Any Event";
+84         run;
+
+NOTE: There were 11 observations read from the data set WORK.AE.
+NOTE: The data set WORK.ANYEVENT has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+85
+86
+87         proc sort data=ae out=bysev;
+88           by randoid aesev;
+89         run;
+NOTE: There were 11 observations read from the data set WORK.AE.
+NOTE: The data set WORK.BYSEV has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         data bysev;
+92           set bysev;
+93           by randoid aesev;
+94           if last.randoid;
+95         run;
+
+NOTE: There were 11 observations read from the data set WORK.BYSEV.
+NOTE: The data set WORK.BYSEV has 11 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+96
+97         proc sort data=bysev;
+98           by aesev;
+99         run;
+NOTE: There were 11 observations read from the data set WORK.BYSEV.
+NOTE: The data set WORK.BYSEV has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        data bysev;
+102          set bysev end=eof;
+103          by aesev;
+104          keep rowlabel count1 count2 count3 count4;
+105          if first.aesev then do;
+106            count1=0;
+107        	count2=0;
+108        	count3=0;
+109        	count4=0;
+110        	end;
+111          if rdstresc="Group 1" then count1+1;
+112          else if rdstresc="Group 2" then count2+1;
+113          else if rdstresc="Group 3" then count3+1;
+114          count4+1;
+115          if last.aesev;
+116          length rowlabel $50;
+117          rowlabel="#{nbspace 6}"||put(aesev, sev.);
+118        run;
+
+NOTE: There were 11 observations read from the data set WORK.BYSEV.
+NOTE: The data set WORK.BYSEV has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+119
+120
+121        proc sort data=ae out=bytype_sev;
+122          by randoid aetype aesev;
+123        run;
+NOTE: There were 11 observations read from the data set WORK.AE.
+NOTE: The data set WORK.BYTYPE_SEV has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        data bytype_sev;
+126          set bytype_sev;
+127          by randoid aetype aesev;
+128          if last.aetype;
+129        run;
+
+NOTE: There were 11 observations read from the data set WORK.BYTYPE_SEV.
+NOTE: The data set WORK.BYTYPE_SEV has 11 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+130
+131        proc sort data=bytype_sev;
+132          by aetype aesev;
+133        run;
+NOTE: There were 11 observations read from the data set WORK.BYTYPE_SEV.
+NOTE: The data set WORK.BYTYPE_SEV has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134
+135        data bytype_sev;
+136          set bytype_Sev;
+137          by aetype aesev;
+138          keep aetype rowlabel count1 count2 count3 count4;
+139          if first.aesev then do;
+140            count1=0;
+141        	count2=0;
+142        	count3=0;
+143        	count4=0;
+144        	end;
+145          if rdstresc="Group 1" then count1+1;
+146          else if rdstresc="Group 2" then count2+1;
+147          else if rdstresc="Group 3" then count3+1;
+148          count4+1;
+149          if last.aesev;
+150          length rowlabel $50;
+151          rowlabel="#{nbspace 6}"||put(aesev, sev.);
+152        run;
+
+NOTE: There were 11 observations read from the data set WORK.BYTYPE_SEV.
+NOTE: The data set WORK.BYTYPE_SEV has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+153
+154
+155        proc sort data=ae out=byterm_sev;
+156          by randoid aetype aeterm aesev;
+157        run;
+NOTE: There were 11 observations read from the data set WORK.AE.
+NOTE: The data set WORK.BYTERM_SEV has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159        data byterm_sev;
+160          set byterm_sev;
+161          by randoid aetype aeterm aesev;
+162          if last.aeterm;
+163        run;
+
+NOTE: There were 11 observations read from the data set WORK.BYTERM_SEV.
+NOTE: The data set WORK.BYTERM_SEV has 11 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+164
+165        proc sort data=byterm_sev;
+166          by aetype aeterm aesev;
+167        run;
+NOTE: There were 11 observations read from the data set WORK.BYTERM_SEV.
+NOTE: The data set WORK.BYTERM_SEV has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+168
+169        data byterm_sev;
+170          set byterm_sev;
+171          by aetype aeterm aesev;
+172          keep aetype aeterm rowlabel count1 count2 count3 count4;
+173          if first.aesev then do;
+174            count1=0;
+175        	count2=0;
+176        	count3=0;
+177        	count4=0;
+178            end;
+179          if rdstresc="Group 1" then count1+1;
+180          else if rdstresc="Group 2" then count2+1;
+181          else if rdstresc="Group 3" then count3+1;
+182          count4+1;
+183          if last.aesev;
+184          length rowlabel $50;
+185          rowlabel="#{nbspace 6}"||put(aesev, sev.);
+186        run;
+
+NOTE: There were 11 observations read from the data set WORK.BYTERM_SEV.
+NOTE: The data set WORK.BYTERM_SEV has 8 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+187
+188
+189        data bytype;
+190          set bytype_sev(rename=(count1=_count1 count2=_count2 count3=_count3 count4=_count4));
+191          by aetype;
+192          keep aetype rowlabel count1 count2 count3 count4;
+193          if first.aetype then do;
+194            count1=0;
+195        	count2=0;
+196        	count3=0;
+197        	count4=0;
+198        	end;
+199          count1+_count1;
+200          count2+_count2;
+201          count3+_count3;
+202          count4+_count4;
+203          if last.aetype;
+204          length rowlabel $50;
+205          rowlabel="#S={font_weight=bold}"||put(aetype, type.);
+206        run;
+
+NOTE: There were 5 observations read from the data set WORK.BYTYPE_SEV.
+NOTE: The data set WORK.BYTYPE has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+207
+208        data bytype;
+209          set bytype bytype_sev;
+210          by aetype;
+211        run;
+
+NOTE: There were 2 observations read from the data set WORK.BYTYPE.
+NOTE: There were 5 observations read from the data set WORK.BYTYPE_SEV.
+NOTE: The data set WORK.BYTYPE has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+212
+213        data byterm;
+214          set byterm_sev(rename=(count1=_count1 count2=_count2 count3=_count3 count4=_count4));
+215          by aetype aeterm;
+216          keep aetype aeterm rowlabel count1 count2 count3 count4;
+217          if first.aeterm then do;
+218            count1=0;
+219        	count2=0;
+220        	count3=0;
+221        	count4=0;
+222        	end;
+223          count1+_count1;
+224          count2+_count2;
+225          count3+_count3;
+226          count4+_count4;
+227          if last.aeterm;
+228          length rowlabel $50;
+229          rowlabel="#{nbspace 3}"||aeterm;
+230        run;
+
+NOTE: There were 8 observations read from the data set WORK.BYTERM_SEV.
+NOTE: The data set WORK.BYTERM has 4 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+231
+232        data byterm;
+233          set byterm byterm_sev;
+234          by aetype aeterm;
+235        run;
+
+NOTE: There were 4 observations read from the data set WORK.BYTERM.
+NOTE: There were 8 observations read from the data set WORK.BYTERM_SEV.
+NOTE: The data set WORK.BYTERM has 12 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+236
+237
+238        data bytype_byterm;
+239          set bytype byterm;
+240          by aetype;
+241        run;
+
+NOTE: There were 7 observations read from the data set WORK.BYTYPE.
+NOTE: There were 12 observations read from the data set WORK.BYTERM.
+NOTE: The data set WORK.BYTYPE_BYTERM has 19 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+242
+243        data all;
+244          set anyevent bysev bytype_byterm;
+245          length col1 col2 col3 col4 $10;
+246          if rowlabel ne "" then do;
+247            pct1=(count1/&n1)*100;
+248        	pct2=(count2/&n2)*100;
+249        	pct3=(count3/&n3)*100;
+250        	pct4=(count4/&n4)*100;
+251        	col1=strip(put(count1, 3.))||" ("||strip(put(pct1, 3.))||"%)";
+252        	col2=strip(put(count2, 3.))||" ("||strip(put(pct2, 3.))||"%)";
+253        	col3=strip(put(count3, 3.))||" ("||strip(put(pct3, 3.))||"%)";
+254        	col4=strip(put(count4, 3.))||" ("||strip(put(pct4, 3.))||"%)";
+255        	end;
+256          length type_and_term $200;
+257          type_and_term=put(aetype, type.)||aeterm;
+258        run;
+
+NOTE: There were 1 observations read from the data set WORK.ANYEVENT.
+NOTE: There were 3 observations read from the data set WORK.BYSEV.
+NOTE: There were 19 observations read from the data set WORK.BYTYPE_BYTERM.
+NOTE: The data set WORK.ALL has 23 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+259
+260        proc print data=all noobs; var aetype rowlabel col1 col2 col3 col4; run;
+
+NOTE: There were 23 observations read from the data set WORK.ALL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
